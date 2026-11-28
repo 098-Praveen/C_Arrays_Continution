@@ -1,1 +1,217 @@
-hello
+
+POINTER ARITHMETIC:
+
+FOR DECIMAL BASE IS 10 SO 0-9
+
+FOR HEXADECIMAL BASE IS 16 SO 0-15 OR F.
+IN DECIMAL NUMBERS ARE INCREASING WHEN 15 IS REACHED BUT IN HEXA DECIMAL AFTER 15 OR F WE REACH TO THE 10 AGAIN 
+
+FOR EXAMPLE:
+f+1 HERE 15+1 16 SO 16%16 1 AND 0 SO 10
+c+c=24 24%16===18
+a+5==f
+a+c==16
+
+EXAMPLE CODES:
+#include<stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40, 50};
+    int *p = a;
+
+    printf("%d\n", *(p+2));
+
+    p++;
+
+    printf("%d\n", *p);
+
+    printf("%d\n", *(p+2));
+
+    return 0;
+}
+
+30 20 40 
+
+int a[] = {5, 10, 15, 20, 25};
+int *p = &a[1];
+
+printf("%d\n", *p);
+printf("%d\n", *(p+2));
+
+p++;
+
+printf("%d\n", *p);
+printf("%d\n", *(p+2));
+
+10 20 15 25
+
+POINTER MODIFICATION:
+
+int a[] = {10, 20, 30, 40, 50};
+int *p = a;
+
+p = p + 2;
+
+printf("%d\n", *p);
+
+p--;
+
+printf("%d\n", *p);
+
+p = p + 2;
+
+printf("%d\n", *p);
+
+30 20 40 
+
+DIFFERENCE BETWEEN P++ AND (*P)++
+int a[] = {10, 20, 30};
+int *p = a;
+
+(*p)++;
+
+printf("%d\n", a[0]); 11
+printf("%d\n", *p); 11
+
+P POINTS TO A[0]
+*P ACCESSES THE VALUE 10
+++ INCREMENTS THAT VALUE TO 11
+THE POINTER P DOES NOT MOVE.
+
+p++ moves pointer to next element
+*p++ uses current value , then moves pointer. as *(p++)
+(*p)++ increments the value, pointed to by p.
+
+#include<stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40};
+    int *p = a;
+
+    printf("%d\n", *p);
+
+    printf("%d\n", *++p);
+
+    printf("%d\n", (*p)++);
+
+    printf("%d\n", *p);
+
+    return 0;
+}
+
+10 20 20 21
+
+int a[] = {10, 20, 30, 40};
+int *p = a;
+
+printf("%d\n", *p++);
+printf("%d\n", (*p)++);
+printf("%d\n", *p++);
+printf("%d\n", *p);
+
+10 20 21 30
+
+int a[] = {10, 20, 30};
+int *p = a;
+
+printf("%d\n", *(p+1)); 20 but don't modify p // calculates next address nothing else
+printf("%d\n", *p); 10
+
+p++ updates the pointer to next address.
+
+int a[] = {10, 20, 30};
+int *p = a;
+
+printf("%d\n", *(p+2));
+printf("%d\n", *p);
+printf("%d\n", *(p+1));
+printf("%d\n", *p);
+30 10 20 10
+
+int a[] = {10, 20, 30};
+int *p = a;
+
+printf("%d\n", *p);
+p++;
+printf("%d\n", *p);
+printf("%d\n", *(p+1));
+printf("%d\n", *p);
+
+10 20 30 20
+
+int a[] = {10, 20, 30};
+int *p = a;
+
+printf("%d\n", *p++);
+printf("%d\n", *p++);
+printf("%d\n", *p);
+
+10 20 30 
+
+int a[] = {10, 20, 30};
+int *p = a;
+
+printf("%d\n", *++p);
+printf("%d\n", *p++);
+printf("%d\n", *p);
+
+20 20 30
+
+POINTER SUBTRAACTION:
+pointer subtraction gives the difference in number of elements, not bytes.
+int a[] = {10, 20, 30, 40, 50};
+
+int *p = &a[1];
+int *q = &a[4];
+
+printf("%td\n", q - p);
+4-1==3
+
+int a[] = {5, 10, 15, 20, 25, 30};
+
+int *p = &a[2];
+int *q = &a[5];
+
+printf("%td\n", q - p); // 3
+printf("%td\n", p - q); // -3
+
+COMPARING POINTERS:
+
+int a[] = {10, 20, 30, 40};
+
+int *p = &a[1];
+int *q = &a[3];
+
+printf("%d\n", p < q); // 1 
+printf("%d\n", p == q); // 0
+printf("%d\n", p != q); // 1
+
+int a[] = {10, 20, 30, 40};
+
+int *p = &a[2];
+int *q = &a[2];
+
+printf("%d\n", p == q); // 1
+printf("%d\n", p <= q); // 1
+printf("%d\n", p > q); // 0
+
+POINTER COMPARISON WITH ARRAY BOUNDARIES:
+
+int a[] = {10, 20, 30, 40};
+
+int *p = &a[0];
+int *q = &a[3];
+
+printf("%d\n", q > p); // 1
+printf("%d\n", q - p); // 3 
+printf("%d\n", *q); // 40
+
+
+
+
+
+
+
+
