@@ -1,0 +1,164 @@
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40};
+    int *p = a;
+
+    printf("%d\n", *a); // 10
+    printf("%d\n", *(a+2)); // 30
+    printf("%d\n", *p); // 10
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40, 50};
+    int *p = a;
+
+    p++;
+    printf("%d\n", *p); // 20
+
+    p = p + 2;
+    printf("%d\n", *p); // 40 
+
+    printf("%d\n", *(p-1)); // 30
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {5, 10, 15, 20};
+    int *p = a;
+
+    p = p + 3;
+
+    printf("%d\n", *p);
+
+    p++;
+
+    printf("%p\n", (void *)p);
+
+    return 0;
+}
+ 
+What is the first output? // 20
+After p++, where does p point? // p points to next element of array size
+Can we dereference p now? Why? // but accessing causes undefined behavior.
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40};
+    int *p = a;
+
+    printf("%d\n", *p++);
+    printf("%d\n", *++p);
+    printf("%d\n", (*p)++);
+    printf("%d\n", *p);
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40};
+    int *p = a;
+
+    printf("%d\n", *p++); // 10
+    printf("%d\n", *++p);  //  30
+    printf("%d\n", (*p)++); // 30
+    printf("%d\n", *p); // 31
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {5, 10, 15, 20, 25, 30};
+
+    int *p = &a[1];
+    int *q = &a[5];
+
+    printf("%td\n", q-p); // 4 
+    printf("%td\n", p-q); // -4
+    printf("%d\n", *(q-2)); // 20
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40, 50};
+
+    int *p = &a[1];
+    int *q = &a[3];
+
+    printf("%d\n", p < q); // 1
+    printf("%d\n", p == q); // 0
+    printf("%d\n", q > p); // 1
+    printf("%d\n", p != q); // 1
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {10, 20, 30, 40};
+    int *p = a;
+
+    *(p+1) = 100;
+    p++;
+
+    *p = *p + 5;
+
+    printf("%d\n", a[0]); // 10
+    printf("%d\n", a[1]); // 105
+    printf("%d\n", *p); // 105
+    printf("%d\n", *(p+1)); // 30
+
+    return 0;
+}
+
+#include <stdio.h>
+
+int main()
+{
+    int a[] = {2, 4, 6, 8, 10};
+    int *p = a;
+    int *q = &a[4];
+
+    printf("%d\n", *(p+2)); // 6
+
+    p++;
+    printf("%d\n", *p++); // 4
+
+    printf("%d\n", q-p); // 2
+ 
+    printf("%d\n", *q); // 10
+
+    return 0;
+}
+
+
+
+
+
+
+
+
