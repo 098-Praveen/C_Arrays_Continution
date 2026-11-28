@@ -155,6 +155,27 @@ int main()
     return 0;
 }
 
+#include <stdio.h>
+
+int main()
+{
+    int a = 50;
+    void *p = &a;
+
+    printf("%d\n", *(int *)p); // 50
+
+    a = 100;
+
+    printf("%d\n", *(int *)p); // 100
+
+    return 0;
+}
+
+void *p stores the address of a.
+(int *)p converts the pointer expression to an integer pointer.
+*(int *) access the value stored at that address.
+
+
 
 
 
