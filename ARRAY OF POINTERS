@@ -192,5 +192,17 @@ int *p[3]           Array of 3 integer pointers
 
 int (*p)[3]         Pointer to an array of 3 integers
 
+#include <stdio.h>
+int main()
+{
+    int a[3] = {10, 20, 30};
 
+    int (*p)[3] = &a;
+
+    printf("%d\n", (*p)[0]);
+    printf("%d\n", (*p)[1]);
+    printf("%d\n", *(*p + 2));  //30
+
+    return 0;
+}
 
