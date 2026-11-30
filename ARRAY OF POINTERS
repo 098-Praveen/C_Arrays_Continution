@@ -64,6 +64,133 @@ int (*p)[3] = &a;
   [3] MEANS THE ARRAY CONTAINES 3 INTEGERS.
   P POINTS TO THE ENTIRE ARRAY.
 
+1. BASIC POINTER OPERATION:
+
+Expression          Meaning
+------------------------------------------------
+p                   Address stored in pointer
+*p                  Value at the address
+&a                  Address of variable a
+int *p              Pointer to an integer
+p = &a              Store address of a in p
+
+2. Array and pointer notation
+
+Expression          Equivalent / Meaning
+------------------------------------------------
+a                   &a[0] (in most expressions)
+*a                  a[0]
+*(a+1)              a[1]
+*(a+2)              a[2]
+p[i]                *(p+i)
+*(p+i)              Element at offset i from p
+
+3. Pointer arithmetic:
+
+Expression          Meaning
+------------------------------------------------
+p++                 Move pointer forward by one element
+p--                 Move pointer backward by one element
+p+1                 Address of next element
+p-1                 Address of previous element
+p+2                 Address two elements forward
+p += 2              Advance pointer by two elements
+p -= 2              Move pointer backward by two elements
+q-p                 Number of elements between pointers
+                    in the same array
+
+4. Pointer increment and dereference combinations:
+
+
+Expression          Meaning
+------------------------------------------------
+*p++                Access current value, then increment pointer
+*(p++)              Same as *p++
+*++p                Increment pointer, then access value
+*(++p)              Same as *++p
+(*p)++              Increment the pointed-to value
+++(*p)              Increment pointed-to value, then yield new value
+*p--                Access current value, then decrement pointer
+*--p                Decrement pointer, then access value
+++*p                Same as ++(*p)
+--*p                Decrement pointed-to value
+
+5. Pointer comparisons:
+
+
+Expression          Meaning
+------------------------------------------------
+p == q              Check whether addresses are equal
+p != q              Check whether addresses differ
+p < q               Check whether p points to an earlier element
+p > q               Check whether p points to a later element
+p <= q              Less than or equal
+p >= q              Greater than or equal
+
+6. Pointer modification and value modification:
+
+
+Expression          Meaning
+------------------------------------------------
+p = p + 2           Move pointer two elements
+*p = 100            Change pointed-to value to 100
+*p = *p + 5         Add 5 to pointed-to value
+*(p+1) = 50         Change the next element to 50
+p = &a[2]           Make pointer point to third element
+
+7. Void pointers and type casting:
+
+
+Expression          Meaning
+------------------------------------------------
+void *p             Generic object pointer
+p = &a              Store address of a in void pointer
+(int *)p            Convert to integer pointer
+*(int *)p           Dereference as an integer pointer
+(char *)&a          Convert address of a to character pointer
+
+void * can store an object address.
+You cannot directly dereference a void *.
+Cast it to the appropriate pointer type before dereferencing.
+char * can access an object's representation one byte at a time.
+
+8. Array of pointers:
+
+
+Expression          Meaning
+------------------------------------------------
+int *p[3]           Array of 3 integer pointers
+p[0]                First pointer
+*p[0]               Value pointed to by first pointer
+*(p+1)              Second pointer
+*(*(p+1))           Value pointed to by second pointer
+p[i]                Pointer at index i
+*p[i]               Value pointed to by pointer at index i
+
+9. Pointer to an array:
+
+
+Expression          Meaning
+------------------------------------------------
+int (*p)[3]         Pointer to an array of 3 integers
+p                   Address of the entire array
+*p                  Refers to the array
+(*p)[0]             First element
+(*p)[1]             Second element
+(*p)[2]             Third element
+*(*p+1)             Second element
+*(*p+2)             Third element
+p++                 Move by one entire array
+
+
+10. Important difference:
+
+
+Declaration         Meaning
+------------------------------------------------
+int *p[3]           Array of 3 integer pointers
+
+int (*p)[3]         Pointer to an array of 3 integers
 
 
 
