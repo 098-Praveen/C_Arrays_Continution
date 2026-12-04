@@ -211,7 +211,39 @@ int a[] = {10, 20, 30};
 int *p = &a[2];
 
 p++;
-
 printf("%d", *p);
 
 You can create this one-past pointer, but you cannot dereference it using *p.
+
+IMPORTANT EXAMPLE:
+
+int a = 258;
+char *p = (char *)&a;
+
+p++;
+printf("%d", *p);
+
+258 CAN BE STOREAD AS 0001 0000 0010 = 258 == 102.
+REMEMBER LITTLE ENDIAN AND BIG ENDIAN :
+LITTLE ENDIAN : THE LOWEST ADDRESS STORES THE LAST BYTE(02) FIRST
+Memory Address     Stored Byte
+
+1000               02
+1001               01
+1002               00
+1003               00
+
+BIG ENDIAN: THE LOWEST ADDRESS STORES THE FIRST BYTE (00) FIRST.
+
+Memory Address     Stored Byte
+
+1000               00
+1001               00
+1002               01
+1003               02
+
+
+
+
+
+
