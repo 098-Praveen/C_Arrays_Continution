@@ -1,1 +1,76 @@
-hello
+WHAT IS A 2D ARRAY:
+
+a normal array stores elements in a single sequence.
+
+like int a[3]={10,20,30};
+memory can be 
+Index:    0    1    2
+        +----+----+----+
+        | 10 | 20 | 30 |
+        +----+----+----+
+
+A 2D ARRAY STORES ELEMENTS IN ROWS AND COLUMNS, LIKE A TABLE
+int a[2][3] = {
+    {10, 20, 30},
+    {40, 50, 60}
+};
+
+VISUAL REPRESENATION:
+          Columns
+          0    1    2
+        +----+----+----+
+Row  0  | 10 | 20 | 30 |
+        +----+----+----+
+Row  1  | 40 | 50 | 60 |
+        +----+----+----+
+
+2 REPRESENTS THE NUMBER OF ROWS
+3 REPRESENTS THE NUMBER OF COLUMNS
+TOTAL ELEMENTS = 2*3 = 6.
+
+TO ACCESS ELEMENTS WE USE LIKE 
+a[0][0] → 10
+a[0][1] → 20
+a[1][0] → 40
+a[1][2] → 60
+
+DECLARATION OF 2D ARRAY:
+
+datatype array_name[rows][columns];
+ex:
+  int a[2][3];
+array indexing starts from 0 in both dimensions.
+
+WE CAN ALSO INITIALIZE IT WITHOUT INNER BRACES ALSO :
+
+int a[2][3]={10,20,30,40,50,60};
+C fills the elements row by row
+
+how are elements stored in memory:
+int a[2][3] = {
+    {10, 20, 30},
+    {40, 50, 60}
+};
+memory layout (assuming 4-byte integers);
+
+Address       Element
+1000          a[0][0] = 10
+1004          a[0][1] = 20
+1008          a[0][2] = 30
+1012          a[1][0] = 40
+1016          a[1][1] = 50
+1020          a[1][2] = 60
+THIS IS ROW-MAJOR ORDER.
+
+ACCESSING 2D ARRAY ELEMENTS USING LOOPS:
+
+
+
+
+
+
+
+
+
+
+
