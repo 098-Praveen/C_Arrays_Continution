@@ -64,6 +64,126 @@ THIS IS ROW-MAJOR ORDER.
 
 ACCESSING 2D ARRAY ELEMENTS USING LOOPS:
 
+#include<stdio.h>
+int main()
+{
+    int a[2][3]={{10,20,30},
+                 {40,50,60}};
+    int i,j;
+    for(i=0;i<2;i++)
+        {
+            for(j=0;j<3;j++)
+                {
+                    printf("%d ",a[i][j]);
+                }
+            printf("\n");
+        }
+    return 0;
+}
+
+TAKING INPUT FROM THE USER:
+
+#include<stdio.h>
+int main()
+{
+    int a[2][3];
+    int i,j;
+    for(i=0;i<2;i++)
+        {
+            for(j=0;j<3;j++)
+                {
+                    scanf("%d",&a[i][j]);
+                }
+        }
+
+    for(i=0;i<2;i++)
+        {
+            for(j=0;j<3;j++)
+                {
+                    printf("%d ",a[i][j]);
+                }
+            printf("\n");
+        }
+    return 0;
+}
+
+SUM PROGRAMME:
+
+#include<stdio.h>
+int main()
+{
+    int a[2][3];
+    int i,j,sum=0;
+    for(i=0;i<2;i++)
+        {
+            for(j=0;j<3;j++)
+                {
+                    scanf("%d",&a[i][j]);
+                }
+        }
+
+    for(i=0;i<2;i++)
+        {
+            for(j=0;j<3;j++)
+                {
+                    sum=sum+a[i][j];
+                }
+        }
+    printf("%d",sum);
+    return 0;
+}
+
+ROW WISE SUM:
+
+#include<stdio.h>
+int main()
+{
+    int a[2][3]={{10,20,30},
+                 {40,50,60}};
+    int i,j,sum=0;
+    for(i=0;i<3;i++)
+        {
+            sum=sum+a[0][i];
+        }
+    printf("%d",sum);
+    return 0;
+}
+
+ROW WISE SUM:
+
+#include<stdio.h>
+int main()
+{
+    int a[2][3]={{10,20,30},
+                 {40,50,60}};
+    int i,j,sum=0;
+    for(i=0;i<2;i++)
+        {
+            sum=sum+a[i][0];
+        }
+    printf("row 0:%d\n",sum);
+    sum=0;
+    for(i=0;i<2;i++)
+        {
+            sum=sum+a[i][1];
+        }
+    printf("row 1:%d\n",sum);
+    sum=0;
+    for(i=0;i<2;i++)
+        {
+            sum=sum+a[i][2];
+        }
+    printf("row 2:%d",sum);
+    return 0;
+}
+
+
+
+
+
+
+
+
 
 
 
