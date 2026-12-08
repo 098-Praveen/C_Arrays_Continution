@@ -177,6 +177,48 @@ int main()
     return 0;
 }
 
+ROW WISE SUM:
+
+#include<stdio.h>
+int main()
+{
+    int a[2][3]={{10,20,30},
+                 {40,50,60}};
+
+    int i,j;
+    for(i=0;i<2;i++)
+        {
+            int sum=0;
+            for(j=0;j<3;j++)
+                {
+                    sum=sum+a[i][j];
+                }
+            printf("row=%d :%d\n",i,sum);
+        }
+    return 0;
+}
+
+COL WISE SUM:
+
+#include<stdio.h>
+int main()
+{
+    int a[2][3]={{10,20,30},
+                 {40,50,60}};
+
+    int i,j;
+    for(i=0;i<3;i++)
+        {
+            int sum=0;
+            for(j=0;j<2;j++)
+                {
+                    sum=sum+a[j][i];
+                }
+            printf("col=%d :%d\n",i,sum);
+        }
+    return 0;
+}
+
 
 
 
